@@ -205,33 +205,6 @@ export default function Page() {
         </Typography>
       </Prose>
 
-      <Container maxWidth='md' sx={{ my: 3 }}>
-        <TableContainer component={Paper} variant='outlined'>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell />
-                <TableCell>Ideal Jobs!</TableCell>
-                <TableCell>Still very advantageous</TableCell>
-                <TableCell>Maybe not, but get in touch!</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {JOB_TABLE.map((row) => (
-                <TableRow key={row.label} sx={{ '&:nth-of-type(odd)': { bgcolor: 'grey.50' } }}>
-                  <TableCell component='th' sx={{ fontWeight: 'bold' }}>
-                    {row.label}
-                  </TableCell>
-                  <TableCell>{row.ideal}</TableCell>
-                  <TableCell>{row.ok}</TableCell>
-                  <TableCell>{row.maybe}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </Container>
-
       <Prose>
         <Typography>*or checkpointable</Typography>
         <Typography>
