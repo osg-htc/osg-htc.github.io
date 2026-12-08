@@ -1,0 +1,65 @@
+---
+title: OSPool QR Code Generator
+layout: text-optimized-width
+---
+
+<h1>{{ page.title }}</h1>
+
+<div id="qr-output" class="text-center my-4"></div>
+
+<div class="alert alert-info" role="alert">
+    <i class="bi bi-shield-lock"></i>
+    <strong>Privacy notice:</strong> This QR code is generated entirely in your browser. The code is never stored on any server.
+</div>
+
+<div class="alert alert-warning" role="alert">
+    <i class="bi bi-exclamation-triangle"></i>
+    <strong>Security warning:</strong> QR codes containing secrets such as MFA keys, passwords, or private URLs should not be shared with others.
+</div>
+
+<script src="{{ '/assets/js/qrcode-generator.js' | relative_url }}"></script>
+<script>
+(function () {
+    var output = document.getElementById('qr-output');
+
+    function renderQR(text) {
+        output.innerHTML = '';
+        if (!text) return;
+
+        var qr = qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+
+        var moduleCount = qr.getModuleCount();
+        var cellSize = Math.max(2, Math.floor(256 / moduleCount));
+
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (cellSize * moduleCount) + '" height="' + (cellSize * moduleCount) + '" viewBox="0 0 ' + (moduleCount) + ' ' + (moduleCount) + '">';
+        svg += '<rect width="100%" height="100%" fill="white"/>';
+
+        for (var r = 0; r < moduleCount; r++) {
+            for (var c = 0; c < moduleCount; c++) {
+                if (qr.isDark(r, c)) {
+                    svg += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="black"/>';
+                }
+            }
+        }
+
+        svg += '</svg>';
+        output.innerHTML = svg;
+    }
+
+    function getHash() {
+        var hash = window.location.hash;
+        if (hash && hash.length > 1) {
+            return decodeURIComponent(hash.substring(1));
+        }
+        return '';
+    }
+
+    renderQR(getHash());
+
+    window.addEventListener('hashchange', function () {
+        renderQR(getHash());
+    });
+})();
+</script>
