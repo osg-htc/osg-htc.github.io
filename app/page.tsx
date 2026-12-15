@@ -597,7 +597,7 @@ export default async function Home() {
               >
                 Want more computing capacity? Check with your local providers, or
                 use an Access Point with access to the OSPool (US-based
-                academic, government, and non-profit research).
+                academic or government research).
               </FindUsCard>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
