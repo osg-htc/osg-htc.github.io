@@ -86,97 +86,79 @@ blockquote footer {
 }
 
 /*
-  Francis Halzen Nobel Prize homepage banner. The sweep runs once on load and
-  parks off-screen; the settle overlay fades in and stays, leaving the banner
-  lighter than the navbar below it.
+  Homepage announcement banner, in the OSG brand navy with a brand orange rule
+  separating it from the navbar.
 */
-.nobel-banner {
+.announcement-banner {
   display: block;
   position: relative;
   overflow: hidden;
-  background-color: #f4b627;
-  color: #000;
+  background-color: #0b1725;
+  color: #fff;
   font-size: 0.95rem;
+  font-weight: 700;
   text-decoration: none;
-  border-bottom: 1px solid #000;
+  /* A navy halo that keeps the text legible over the confetti. The blur radii
+     are stacked so it is near-opaque at the letterforms and fades outward. */
+  text-shadow:
+    0 0 4px #0b1725,
+    0 0 8px #0b1725,
+    0 0 8px #0b1725,
+    0 0 8px #0b1725,
+    0 0 16px #0b1725,
+    0 0 16px #0b1725,
+    0 0 16px #0b1725,
+    0 0 16px #0b1725,
+    0 0 16px #0b1725,
+    0 0 16px #0b1725,
+    0 0 32px #0b1725,
+    0 0 32px #0b1725,
+    0 0 32px #0b1725,
+    0 0 32px #0b1725,
+    0 0 32px #0b1725,
+    0 0 32px #0b1725,
+    0 0 56px #0b1725,
+    0 0 56px #0b1725,
+    0 0 56px #0b1725,
+    0 0 56px #0b1725,
+    0 0 80px #0b1725,
+    0 0 80px #0b1725;
+  border-bottom: 1px solid #f4b627;
 }
 
-/* Keep the text above the shimmer layers so it stays black. */
-.nobel-banner > * {
+/* Positioned so they paint above the headline's halo instead of under it. */
+.announcement-banner svg,
+.announcement-banner-cta {
   position: relative;
-  z-index: 1;
 }
 
-.nobel-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: rgba(255, 255, 255, 0.3);
-  opacity: 0;
-  animation: nobel-banner-settle 0.6s ease-out 1.1s forwards;
-}
-
-.nobel-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    rgba(255, 255, 255, 0) 20%,
-    rgba(255, 255, 255, 0.8) 50%,
-    rgba(255, 255, 255, 0) 80%
-  );
-  transform: translateX(-100%);
-  animation: nobel-banner-sweep 1.5s ease-in-out 0.2s forwards;
-}
-
-.nobel-banner-cta {
+.announcement-banner-cta {
   display: inline-block;
+  background-color: #0b1725;
+  text-shadow: none;
   padding: 0.1rem 0.6rem;
-  border: 1px solid #000;
+  border: 1px solid #fff;
   border-radius: 0.25rem;
-  color: #000;
+  color: #fff;
   font-size: 0.85rem;
   transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
 }
 
-.nobel-banner:hover,
-.nobel-banner:focus {
-  color: #000;
+.announcement-banner:hover,
+.announcement-banner:focus {
+  color: #fff;
   text-decoration: none;
 }
 
-.nobel-banner:hover .nobel-banner-cta,
-.nobel-banner:focus .nobel-banner-cta {
-  background-color: #000;
-  color: #f4b627;
+.announcement-banner:hover .announcement-banner-cta,
+.announcement-banner:focus .announcement-banner-cta {
+  background-color: #fff;
+  color: #0b1725;
 }
 
 @media (max-width: 768px) {
-  .nobel-banner {
+  .announcement-banner {
     font-size: 0.875rem;
-  }
-}
-
-@keyframes nobel-banner-sweep {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100%); }
-}
-
-@keyframes nobel-banner-settle {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nobel-banner::after {
-    animation: none;
-  }
-  .nobel-banner::before {
-    animation: none;
-    opacity: 1;
   }
 }
 

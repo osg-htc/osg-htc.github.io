@@ -12,8 +12,8 @@ import "./globals.css"
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
-import { NobelBanner } from "@/components/NobelBanner";
-import { NOBEL_BANNER_EXPIRES } from "@/components/NobelBanner/config";
+import { AnnouncementBanner } from "@/components/AnnouncementBanner";
+import { ANNOUNCEMENT_EXPIRES } from "@/components/AnnouncementBanner/config";
 import { siteConfig } from "@/site.config";
 
 /*
@@ -134,7 +134,7 @@ export default function RootLayout({
         <ThemeProvider theme={theme}>
           <CssBaseline />
           <Box component={"body"} sx={{ margin: 0, padding: 0, bgcolor: 'background.default', color: 'text.primary', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-						{Date.now() < Date.parse(NOBEL_BANNER_EXPIRES) && <NobelBanner />}
+						{Date.now() < Date.parse(ANNOUNCEMENT_EXPIRES) && <AnnouncementBanner />}
 						<Header pages={pages} />
 						{children}
             <Footer />
