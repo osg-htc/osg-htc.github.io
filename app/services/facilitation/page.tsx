@@ -185,7 +185,7 @@ export default async function Page() {
             <li>advocacy for user-centric improvements to relevant technologies.</li>
           </ul>
           <Typography variant={'body1'}>
-            PATh Research Computing Facilitators apply these principles to the practice of dHTC Facilitation for researchers, research groups, and multi-institutional collaborations leveraging the dHTC environment of the OSG via access services like the <Link href='https://portal.osg-htc.org'>OSG Portal</Link> (available to researchers affiliated with any US-based academic, government, or non-profit organization). For example, all new users of the OSG-Operated Access Points first meet with a Facilitator to collaborate on an efficient on-ramp plan and anticipated impact, with accessible ongoing support.
+            PATh Research Computing Facilitators apply these principles to the practice of dHTC Facilitation for researchers, research groups, and multi-institutional collaborations leveraging the dHTC environment of the OSG via access services like the <Link href='https://portal.osg-htc.org'>OSG Portal</Link> (available to researchers affiliated with a project at a US-based academic or government organization, or a non-profit eligible for NSF funding. For example, all new users of the OSG-Operated Access Points first meet with a Facilitator to collaborate on an efficient on-ramp plan and anticipated impact, with accessible ongoing support.
           </Typography>
 
           <Typography variant='h5' component='h3' gutterBottom>

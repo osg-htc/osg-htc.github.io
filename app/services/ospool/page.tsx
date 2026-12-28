@@ -140,8 +140,9 @@ export default function Page() {
         </Typography>
         <ul>
           <li>
-            Researcher affiliated with a project at a US-based academic,
-            government, or non-profit institution (via an OSG-Operated Access
+            Researcher affiliated with a project at a US-based academic or
+            government organization, or a non-profit eligible for NSF funding
+            (via an OSG-Operated Access
             Point).
           </li>
           <li>
